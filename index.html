@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Portofolio | The Pirate's Ledger</title>
+    <style>
+        /* --- 1. GLOBAL & BACKGROUND SETTINGS --- */
+        html, body { cursor: none !important; scroll-behavior: smooth; height: 100%; margin: 0; }
+        
+        body {
+            font-family: 'Garamond', serif;
+            background-color: #1a1005;
+            color: #4a3419;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('map.jpeg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25; 
+            z-index: -1;
+        }
+
+        #cursor-follower {
+            position: fixed;
+            font-size: 35px;
+            pointer-events: none;
+            z-index: 10001;
+            user-select: none;
+            transition: transform 0.1s ease; /* Sedikit efek smooth pada kursor */
+        }
+
+        .skeleton-trail {
+            position: fixed;
+            font-size: 25px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.7;
+            user-select: none;
+        }
+
+        /* --- SPLASH SCREEN --- */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, #3e2712 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1.5s ease, visibility 1.5s;
+        }
+        
+        #splash-screen img {
+            width: 280px; height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 10px double #b8860b;
+            box-shadow: 0 0 50px #800000;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px #800000; }
+            50% { transform: scale(1.1); box-shadow: 0 0 60px #ff0000; }
+            100% { transform: scale(1); box-shadow: 0 0 20px #800000; }
+        }
+        
+        .hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://www.transparenttextures.com/patterns/black-paper.png');
+            border-bottom: 5px solid #b8860b;
+            color: #f1e5ac;
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header h1 { font-size: 2.8rem; margin: 0; text-transform: uppercase; letter-spacing: 4px; text-shadow: 3px 3px #000; }
+        header p { font-style: italic; margin-top: 10px; color: #b8860b; }
+
+        nav {
+            background-color: #3e0000; 
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 8px solid #1a1005;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav a {
+            color: #f1e5ac;
+            margin: 0 25px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-family: 'Georgia', serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: none !important;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        nav a:hover { color: #ffcc00; transform: scale(1.2) rotate(2deg); }
+
+        /* --- HERO SHIP ANIMATION --- */
+        .hero-ship {
+            text-align: center;
+            margin: 40px 0;
+            perspective: 1000px;
+        }
+        .hero-ship img {
+            width: 80%;
+            max-width: 700px;
+            border: 10px solid #4a3419;
+            outline: 4px solid #b8860b;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.7);
+            filter: sepia(20%);
+            animation: floatShip 6s infinite ease-in-out;
+            transition: 0.5s;
+        }
+
+        @keyframes floatShip {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(1deg); }
+            75% { transform: translateY(15px) rotate(-1deg); }
+        }
+
+        .hero-ship img:hover {
+            filter: sepia(0%);
+            transform: scale(1.02);
+        }
+
+        /* --- CONTAINER & BURN EFFECT --- */
+        .container {
+            width: 85%;
+            margin: 0 auto 40px auto;
+            background-color: rgba(230, 213, 172, 0.95);
+            background-image: url('https://www.transparenttextures.com/patterns/old-map.png');
+            padding: 50px;
+            border: 10px solid #4a3419;
+            box-shadow: inset 0 0 100px rgba(74, 52, 25, 0.4), 0 10px 40px rgba(0,0,0,0.8);
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 40px;
+            position: relative;
+            animation: slideUp 1.2s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-text h3 { color: #3e0000; font-size: 1.5rem; margin-top: 25px; border-bottom: 2px solid rgba(62, 0, 0, 0.3); display: inline-block; transition: 0.3s; }
+        .content-text h3:hover { color: #800000; padding-left: 10px; border-bottom-color: #800000; }
+        .content-text p { text-align: justify; line-height: 1.8; font-weight: 600; color: #2c1a0a; margin-bottom: 15px; }
+
+        /* --- WANTED GALLERY WITH SPECIAL EFFECTS --- */
+        .content-gallery { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        
+        .wanted-frame {
+            background-color: #f4e1a6;
+            padding: 60px 15px 15px 15px;
+            border: 8px solid #3d2b1f;
+            outline: 2px solid #b8860b;
+            text-align: center;
+            position: relative;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wanted-frame:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 20px 20px 40px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .wanted-frame::before {
+            content: "WANTED";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            font-family: 'Impact', sans-serif;
+            font-size: 2.5rem;
+            color: #3e0000;
+            letter-spacing: 5px;
+            transition: 0.3s;
+        }
+
+        .wanted-frame:hover::before {
+            color: #ff0000;
+            text-shadow: 2px 2px #000;
+        }
+
+        .wanted-frame img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border: 3px solid #3e0000;
+            filter: sepia(70%) contrast(1.2);
+            transition: 0.5s;
+        }
+
+        .wanted-frame:hover img {
+            filter: sepia(0%) contrast(1);
+        }
+
+        .wanted-frame span { font-family: 'Impact', sans-serif; color: #3e0000; display: block; margin-top: 10px; font-size: 1.2rem; }
+
+        footer { 
+            background-color: #000; 
+            color: #b8860b; 
+            text-align: center; 
+            padding: 30px; 
+            border-top: 5px solid #3e0000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="cursor-follower">☠️</div>
+
+<div id="splash-screen" onclick="masukHalaman()">
+    <img src="compass.jpeg" alt="Opening Logo">
+    <p style="color:#b8860b; font-family:'Georgia', serif; margin-top:20px; letter-spacing: 3px; font-weight:bold;">⚓ KLIK UNTUK MEMULAI PELAYARAN ⚓</p>
+</div>
+
+<header>
+    <h1>PORTOFOLIO KAYLA</h1>
+    <p>The Signal: Broadcasting Truths Across the Deep Blue Sea</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">Proyekku</a>
+</nav>
+
+<div class="hero-ship">
+    <img src="ship.jpeg" alt="Kapal Bajak Laut">
+</div>
+
+<div class="container">
+    <div class="content-text">
+        <h3>Halo, Selamat Datang!</h3>
+        <p>Website ini saya buat untuk menampilkan hasil Ujian Praktik Terintegrasi saya. Di sini, kamu bisa melihat video pembelajaran tentang teks argumentasi yang sudah saya kerjakan dengan penuh dedikasi.</p>
+        
+        <h3>Tentang Web Ini</h3>
+        <p>Ini adalah portofolio digital sederhana yang berisi perjalanan belajar saya selama mengikuti ujian praktik kelas IX. Web ini dirancang dengan tema bajak laut untuk mencerminkan semangat petualangan dalam belajar.</p>
+        
+        <h3>Kenapa Saya Membuat Web Ini?</h3>
+        <p>Tujuannya supaya hasil karya saya bisa tersusun dengan rapi dan sekalian belajar cara membuat website menggunakan HTML dan CSS—seperti memetakan rute pelayaran di lautan digital.</p>
+        
+        <h3>Topik Video: Magang untuk Siswa SMP</h3>
+        <p><b>Kenapa pilih topik ini?</b> Karena menurut saya, siswa SMP sudah perlu mulai kenal dengan dunia kerja lewat magang. Ini penting supaya kita punya gambaran mau jadi apa di masa depan dan tidak salah arah dalam memilih sekolah nanti.</p>
+        
+        <h3>Harapan Saya</h3>
+        <p>Semoga video yang saya buat bisa memberikan ide baru bagi teman-teman dan guru-guru bahwa belajar itu tidak harus selalu di dalam kelas, tetapi bisa juga melalui praktik langsung di lapangan.</p>
+        
+        <h3>Kesan & Pesan</h3>
+        <p>Belajar di SMPIT Al Haraki sangat seru! Saya jadi belajar banyak hal, termasuk cara menyusun argumen yang kuat. Pesan saya untuk teman-teman: tetap semangat mengeksplorasi hal-hal baru dan jangan takut menghadapi tantangan!</p>
+    </div>
+
+  <div class="content-gallery">
+    <div class="wanted-frame">
+        <img src="kaka.jpeg" alt="Foto Kaka">
+        <span>THE CREW</span>
+    </div>
+
+    <div class="wanted-frame">
+        <img src="sit.jpeg" alt="Foto Sit">
+        <span>REWARD: 500.000 GOLD</span>
+    </div>
+
+    <div class="wanted-frame">
+        <img src="gang.jpeg" alt="Foto Gang">
+        <span>THE EXPLORER</span>
+    </div>
+</div>
+            <span>THE EXPLORER</span>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>⚓ Ujian Praktik Terintegrasi | SMPIT Al Haraki | Kayla @2026 ⚓</p>
+</footer>
+
+<script>
+    const follower = document.getElementById('cursor-follower');
+    let lastX = 0; let lastY = 0; const minDistance = 45; 
+
+    document.addEventListener('mousemove', (e) => {
+        // Smooth follower
+        follower.style.left = (e.clientX - 15) + 'px';
+        follower.style.top = (e.clientY - 15) + 'px';
+        
+        // Sedikit miringkan kursor saat bergerak cepat
+        let tilt = (e.clientX - lastX) * 0.5;
+        follower.style.transform = `rotate(${tilt}deg)`;
+
+        let distance = Math.sqrt(Math.pow(e.clientX - lastX, 2) + Math.pow(e.clientY - lastY, 2));
+
+        if (distance > minDistance) {
+            const trail = document.createElement('div');
+            trail.className = 'skeleton-trail';
+            trail.innerText = '💀'; 
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            document.body.appendChild(trail);
+            lastX = e.clientX; lastY = e.clientY;
+
+            setTimeout(() => {
+                trail.style.transition = "all 1s ease";
+                trail.style.opacity = "0";
+                trail.style.transform = "translateY(-30px) scale(2) rotate(20deg)";
+                setTimeout(() => trail.remove(), 1000);
+            }, 500);
+        }
+    });
+
+    function masukHalaman() { 
+        document.getElementById('splash-screen').classList.add('hidden'); 
+    }
+</script>
+</body>
+</html>

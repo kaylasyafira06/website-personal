@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil | The Captain's Ledger</title>
+    <style>
+        /* --- 1. PENGATURAN DASAR & BACKGROUND (Sesuai Aslinya) --- */
+        body {
+            margin: 0; padding: 0;
+            background-color: #1a1005;
+            font-family: 'Garamond', serif;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('map.jpeg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2; 
+            z-index: -1;
+        }
+
+        /* --- 2. HEADER & NAV (Warna Asli) --- */
+        header {
+            background: rgba(0,0,0,0.85);
+            border-bottom: 5px solid #b8860b;
+            color: #f1e5ac;
+            text-align: center;
+            padding: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        nav {
+            background-color: #3e0000;
+            padding: 15px;
+            text-align: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav a { 
+            color: #f1e5ac; 
+            margin: 0 20px; 
+            text-decoration: none; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #ffcc00; }
+
+        /* --- 3. KONTAINER UTAMA (Warna Asli) --- */
+        .main-container {
+            width: 85%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background-color: rgba(255, 250, 230, 0.95); /* Warna asli gading */
+            padding: 40px;
+            border: 10px solid #4a3419;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: slideUp 1s ease-out;
+        }
+
+        /* --- 4. AREA FOTO (PIRATE CARD) + Efek Floating --- */
+        .pirate-card {
+            width: 250px;
+            background-color: #f4e1a6;
+            padding: 15px;
+            border: 8px solid #3d2b1f;
+            outline: 3px solid #b8860b;
+            text-align: center;
+            margin-bottom: 40px;
+            transition: 0.4s;
+            animation: float 4s infinite ease-in-out; /* Animasi mengambang */
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+            50% { transform: translateY(-10px) rotate(0.5deg); }
+        }
+
+        .pirate-card img {
+            width: 100%;
+            border: 2px solid #3e0000;
+            filter: sepia(100%);
+            transition: 0.5s;
+        }
+        .pirate-card:hover { transform: scale(1.05); box-shadow: 0 0 20px #ffcc00; }
+        .pirate-card:hover img { filter: sepia(0%); }
+
+        /* Pengganti Emoji: Jangkar Berayun */
+        .anchor-badge {
+            font-size: 1.8rem;
+            color: #3e0000;
+            margin-top: 5px;
+            display: inline-block;
+            animation: swing 3s infinite ease-in-out;
+        }
+        @keyframes swing {
+            0%, 100% { transform: rotate(-15deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        /* --- 5. AREA TEKS (Layout & Warna Tetap Sama) --- */
+        .original-content { width: 100%; text-align: left; }
+        .original-content h2 {
+            color: #3e0000;
+            border-bottom: 3px double #3e0000;
+            display: inline-block;
+            margin-top: 25px;
+            position: relative;
+        }
+
+        /* Efek garis bawah yang memanjang saat hover */
+        .original-content h2::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 3px;
+            bottom: -3px; left: 0;
+            background-color: #b30000;
+            transition: 0.4s;
+        }
+        .original-content h2:hover::after { width: 100%; }
+
+        .original-content p {
+            font-weight: bold;
+            color: #1a0f00;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        .accent { color: #b30000; font-weight: 900; }
+
+        /* Keyframes Animasi */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PROFIL SANG KAPTEN</h1>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">My Project</a>
+</nav>
+
+<div class="main-container">
+    <div class="pirate-card">
+        <div style="font-family:Impact; color:#3e0000; margin-bottom:5px;">THE CAPTAIN</div>
+        <img src="me.jpeg" alt="Foto Profil">
+        <div class="anchor-badge">⚓</div>
+    </div>
+
+    <div class="original-content">
+        <h2>Identitas Pelayar</h2>
+        <p><span class="accent">Nama:</span> Kayla Anindya Syafira</p>
+        <p><span class="accent">Kelas:</span> 9 IX</p>
+        <p><span class="accent">Sekolah:</span> SMPIT Al Haraki</p>
+
+        <h2>Tentang Saya</h2>
+        <p>Saya adalah seorang penjelajah di dunia digital yang saat ini sedang menempuh pendidikan di kelas IX. Saya percaya bahwa <span class="accent">kreativitas</span> adalah kompas terbaik dalam belajar.</p>
+
+        <h2>Minat dan Bakat</h2>
+        <p>Saya sangat suka mendengarkan musik dan sesekali mencoba resep-resep baking.</p>
+
+        <h2>Harapan & Cita-cita</h2>
+        <p>Cita-cita saya menjadi orang sukses dan kaya agar bisa selalu membantu orang-orang.</p>
+    </div>
+</div>
+
+</body>
+</html>

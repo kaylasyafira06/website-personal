@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Video | The Pirate's Signal</title>
+    <style>
+        /* --- 1. GLOBAL & BACKGROUND FIX --- */
+        html, body { cursor: none !important; scroll-behavior: smooth; margin: 0; padding: 0; min-height: 100vh; }
+        
+        body {
+            font-family: 'Garamond', serif;
+            background-color: #1a1005;
+            color: #4a3419;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('map.jpeg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2; 
+            z-index: -1;
+        }
+
+        #cursor-follower { position: fixed; font-size: 35px; pointer-events: none; z-index: 10001; user-select: none; }
+        .skeleton-trail { position: fixed; font-size: 25px; pointer-events: none; z-index: 9999; opacity: 0.7; user-select: none; }
+
+        /* --- 2. HEADER & NAV --- */
+        header {
+            background: rgba(0,0,0,0.85);
+            border-bottom: 5px solid #b8860b; color: #f1e5ac; text-align: center; padding: 60px 20px;
+        }
+        header h1 { font-size: 3.2rem; margin: 0; text-shadow: 4px 4px #4a3419; text-transform: uppercase; letter-spacing: 4px; }
+
+        nav {
+            background-color: #3e0000; padding: 15px 0; text-align: center; border-bottom: 8px solid #1a1005;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav a { color: #f1e5ac; margin: 0 25px; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; cursor: none !important; }
+
+        /* --- 3. KONTAINER UTAMA --- */
+        .container {
+            width: 85%; 
+            max-width: 1000px;
+            margin: 40px auto; 
+            background-color: rgba(255, 250, 230, 0.95); 
+            padding: 50px; 
+            border: 15px solid #4a3419;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 5;
+        }
+
+        /* --- 4. TEKS BARU (TIDAK ALAY) --- */
+        .content-text h2 { color: #3e0000; font-size: 1.8rem; border-bottom: 4px double #3e0000; display: inline-block; margin-top: 30px; }
+        .content-text p { text-align: justify; line-height: 1.8; font-size: 1.1rem; font-weight: 600; color: #1a0f00; }
+
+        /* --- 5. BOX VIDEO --- */
+        .video-box {
+            margin-top: 50px; text-align: center; background-color: #1a1005; padding: 30px; 
+            border: 10px solid #3d2b1f; outline: 5px solid #b8860b; box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+        .video-box h2 { color: #f1e5ac; margin-bottom: 25px; letter-spacing: 5px; text-transform: uppercase; }
+        .video-box iframe { width: 100%; max-width: 800px; height: 450px; border: 4px solid #b8860b; }
+
+        footer { background-color: #000; color: #b8860b; text-align: center; padding: 40px; border-top: 8px solid #3e0000; position: relative; z-index: 10; }
+    </style>
+</head>
+<body>
+
+<div id="cursor-follower">☠️</div>
+
+<header>
+    <h1>THE SIGNAL</h1>
+    <p>Broadcasting Truths Across the Deep Blue Sea</p>
+</header>
+
+<nav>
+    <a href="index.html">BERANDA</a>
+    <a href="profil.html">PROFIL</a>
+    <a href="video.html">VIDEO</a>
+    <a href="project.html">MY PROJECT</a>
+</nav>
+
+<div class="container">
+    <div class="content-text">
+        <h2>Pesan Penulis</h2>
+        <p>Video ini merupakan hasil karya yang saya susun untuk menyampaikan argumen secara logis dan terstruktur. Melalui tugas ini, saya belajar bagaimana menyajikan informasi yang jelas dan bermanfaat bagi siapa saja yang menontonnya.</p>
+        
+        <h2>Topik Video</h2>
+        <p><b>"Pentingnya Pengalaman Magang bagi Siswa SMP"</b></p>
+        
+        <h2>Alasan Pemilihan Topik</h2>
+        <p>Saya memilih topik ini karena menurut saya pengalaman praktis sangat penting untuk dicoba sejak dini. Dengan mencoba program magang, siswa dapat lebih mengenal dunia kerja dan memiliki gambaran yang lebih baik mengenai minat karir mereka di masa depan.</p>
+        
+        <h2>Harapan Saya</h2>
+        <p>Semoga video ini dapat memberikan perspektif baru mengenai manfaat belajar melalui pengalaman langsung. Saya berharap informasi ini bermanfaat bagi teman-teman yang ingin mengeksplorasi potensi diri mereka lebih jauh.</p>
+    </div>
+<div class="video-box" style="text-align: center; background: #1a1005; padding: 20px; border: 5px solid #b8860b;">
+    <h2 style="color: #f1e5ac; font-family: 'Garamond', serif; letter-spacing: 3px;">PRESENTASI VIDEO</h2>
+    
+    <iframe 
+        width="100%" 
+        height="450" 
+        src="https://www.youtube.com/embed/vxaTKLaNx30" 
+        title="YouTube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        allowfullscreen
+        style="border: 3px solid #f1e5ac; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+    </iframe>
+</div>
+</div>
+
+<footer><p>⚓ Ujian Praktik | SMPIT Al Haraki | Kayla @2026 ⚓</p></footer>
+
+<script>
+    const follower = document.getElementById('cursor-follower');
+    let lastX = 0; let lastY = 0; const minDistance = 45; 
+    document.addEventListener('mousemove', (e) => {
+        follower.style.left = (e.clientX - 15) + 'px';
+        follower.style.top = (e.clientY - 15) + 'px';
+        let distance = Math.sqrt(Math.pow(e.clientX - lastX, 2) + Math.pow(e.clientY - lastY, 2));
+        if (distance > minDistance) {
+            const trail = document.createElement('div');
+            trail.className = 'skeleton-trail';
+            trail.innerText = '💀'; 
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            document.body.appendChild(trail);
+            lastX = e.clientX; lastY = e.clientY;
+            setTimeout(() => {
+                trail.style.transition = "all 1s ease";
+                trail.style.opacity = "0";
+                trail.style.transform = "translateY(-20px) scale(1.5)";
+                setTimeout(() => trail.remove(), 1000);
+            }, 500);
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Project | The Treasure Maps</title>
+    <style>
+        /* --- 1. GLOBAL & BACKGROUND --- */
+        html, body { 
+            cursor: none !important; /* Sembunyikan kursor asli browser */
+            scroll-behavior: smooth; 
+            margin: 0; padding: 0; 
+            min-height: 100vh;
+        }
+        
+        body {
+            font-family: 'Garamond', serif;
+            background-color: #1a1005;
+            color: #4a3419;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('map.jpeg'); /* Sumber: image_0a935b.jpg */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            z-index: -1;
+        }
+
+        /* --- 2. CUSTOM CURSOR & TRAIL STYLE --- */
+        #cursor-follower { 
+            position: fixed; 
+            font-size: 35px; 
+            pointer-events: none; 
+            z-index: 10001; 
+            user-select: none;
+            line-height: 1;
+        }
+
+        .skeleton-trail { 
+            position: fixed; 
+            font-size: 20px; 
+            pointer-events: none; 
+            z-index: 9999; 
+            opacity: 0.8; 
+            user-select: none;
+            transition: transform 1s ease-out, opacity 1s ease-out;
+        }
+
+        /* --- 3. HEADER, NAV, & CONTAINER --- */
+        header {
+            background: rgba(0,0,0,0.85);
+            border-bottom: 5px solid #b8860b; color: #f1e5ac; text-align: center; padding: 40px;
+        }
+
+        nav {
+            background-color: #3e0000; padding: 15px; text-align: center; border-bottom: 8px solid #1a1005;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav a { color: #f1e5ac; margin: 0 20px; text-decoration: none; font-weight: bold; cursor: none !important; }
+
+        .container {
+            width: 95%; max-width: 1200px; margin: 40px auto; 
+            background-color: rgba(255, 250, 230, 0.95); 
+            padding: 40px; border: 12px solid #4a3419;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        /* --- 4. PROJECT ROW (SEBARIS) --- */
+        .project-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: nowrap; /* Tetap sebaris */
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+
+        .project-card {
+            flex: 1;
+            min-width: 220px;
+            max-width: 280px;
+            background-color: #1a1005;
+            border: 5px solid #3d2b1f;
+            outline: 2px solid #b8860b;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .project-card:hover { transform: translateY(-10px); }
+
+        .project-card img {
+            width: 100%; height: 160px; object-fit: cover;
+            border-bottom: 3px solid #b8860b; filter: sepia(80%);
+        }
+
+        .project-card a {
+            text-decoration: none; color: #f1e5ac; background-color: #3e0000;
+            padding: 15px; font-weight: bold; cursor: none !important;
+        }
+
+        footer { background: #000; color: #b8860b; text-align: center; padding: 30px; }
+    </style>
+</head>
+<body>
+
+<div id="cursor-follower">☠️</div>
+
+<header>
+    <h1>THE BOUNTY</h1>
+    <p>Mapping the Treasures of Knowledge and Creativity</p>
+</header>
+
+<nav>
+    <a href="index.html">BERANDA</a>
+    <a href="profil.html">PROFIL</a>
+    <a href="video.html">VIDEO</a>
+    <a href="project.html">MY PROJECT</a>
+</nav>
+
+<div class="container">
+    <h2 style="background:#3e0000; color:#f1e5ac; padding:10px 30px; border:3px solid #b8860b; display:inline-block;">MY PROJECTS</h2>
+    <p style="font-style:italic; margin: 20px 0 40px;">"Kumpulan harta karun dari setiap karya digital yang telah saya taklukkan."</p>
+    
+    <div class="project-row">
+        <div class="project-card">
+            <img src="project1.jpg" alt="Video">
+            <a href="video.html">VIDEO ARGUMENTASI</a>
+        </div>
+        <div class="project-card">
+            <img src="project2.jpg" alt="Website">
+            <a href="index.html">WEBSITE PORTOFOLIO</a>
+        </div>
+        <div class="project-card">
+            <img src="project3.jpg" alt="Game">
+            <a href="https://scratch.mit.edu/projects/1265210671/fullscreen/" target="_blank">GAME EDUKASI</a>
+        </div>
+        <div class="project-card">
+            <img src="project4.jpg" alt="Lainnya">
+            <a href="#">PROYEK LAINNYA</a>
+        </div>
+    </div>
+</div>
+
+<footer><p>⚓ Ujian Praktik Terintegrasi | SMPIT Al Haraki | @2026 ⚓</p></footer>
+
+<script>
+    const follower = document.getElementById('cursor-follower');
+    let lastX = 0;
+    let lastY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        // Update posisi kursor utama (☠️)
+        follower.style.left = (e.clientX - 18) + 'px';
+        follower.style.top = (e.clientY - 18) + 'px';
+
+        // Hitung jarak pergerakan untuk membuat jejak (trail)
+        const distance = Math.sqrt(Math.pow(e.clientX - lastX, 2) + Math.pow(e.clientY - lastY, 2));
+
+        // Jika gerak kursor cukup jauh, buat tengkorak baru (💀)
+        if (distance > 30) {
+            const trail = document.createElement('div');
+            trail.className = 'skeleton-trail';
+            trail.innerText = '💀';
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            document.body.appendChild(trail);
+
+            lastX = e.clientX;
+            lastY = e.clientY;
+
+            // Animasi menghilang
+            setTimeout(() => {
+                trail.style.opacity = '0';
+                trail.style.transform = 'translateY(-40px) scale(1.5)';
+                setTimeout(() => trail.remove(), 1000);
+            }, 50);
+        }
+    });
+</script>
+
+</body>
+</html>
